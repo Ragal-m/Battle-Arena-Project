@@ -14,6 +14,16 @@ Battle Arena is a local 2D duel. Each player starts with **100 HP**. Dodge proje
   <img src="assets/mage.png" height="128" alt="Mage">
 </p>
 
+## My contributions
+
+I built the weapon system for the original team project. In [Weapon.java](Weapon.java), I wrote the firing logic that checks how much time has passed since the last shot. Each weapon creates its own projectile and sets its damage, speed, color, and cooldown.
+
+- [Bow](Bow.java) fires every 400 ms, the shortest cooldown of the three.
+- [Spear](Spear.java) launches the fastest projectile but takes 800 ms to recharge.
+- [Fireball](Fireball.java) deals the most damage at 20 HP per hit.
+
+In this repository, I also fixed [character selection for both players](https://github.com/Ragal-m/Battle-Arena-Project/pull/1) and [Player 2’s right-arrow control](https://github.com/Ragal-m/Battle-Arena-Project/pull/2).
+
 ## Play a match
 
 Choose a character and a weapon for each player, then select **Start Game**. Hold a direction while firing to aim. If you fire while standing still, the shot travels right.
@@ -56,8 +66,3 @@ java --module-path $fx --add-modules javafx.controls,javafx.media -cp out battle
 - [GameController](GameController.java) reads keyboard input, updates player positions, checks projectile collisions, and decides when the match ends.
 - [Player](Player.java) tracks movement, health, and the equipped weapon. [PlayerView](PlayerView.java) draws the character.
 - [Weapon](Weapon.java) enforces the cooldown. Each weapon subclass creates its own [Projectile](Projectile.java) with a specific speed and damage value.
-
-### Known issue
-
-The selection screen offers Archer, Gunner, and Mage. It passes numbered names such as `Mage1` to the controller, which expects `Mage`. Both players therefore start as Gunner in this version.
-
