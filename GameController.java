@@ -191,6 +191,8 @@ public class GameController {
     }
 
     private Player createPlayer(String character, double x, double y, Color color) {
+        // The selection screen appends the player number to each character name.
+        character = character.replaceFirst("[12]$", "");
         Player p = switch (character) {
             case "Gunner" ->
                 new Gunner(x, y, color);
@@ -207,7 +209,7 @@ public class GameController {
             case "Mage" ->
                 p.setImagePath("mage.png");
             case "Archer" ->
-                p.setImagePath("Archer.png");
+                p.setImagePath("archer.png");
         }
         return p;
     }
