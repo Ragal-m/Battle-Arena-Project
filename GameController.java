@@ -129,7 +129,7 @@ public class GameController {
                 }
                 case RIGHT -> {
                     player2.right = true;
-                    player1.setFacingDirection(1);
+                    player2.setFacingDirection(1);
                 }
                 case F -> {
                      double angle = 0;
